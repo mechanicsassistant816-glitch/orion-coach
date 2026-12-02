@@ -1,0 +1,48 @@
+{
+  "name": "orion-coach-desktop",
+  "version": "1.0.0",
+  "description": "Orion Stars browser hall with built-in fish table coach",
+  "main": "main.js",
+  "author": "local",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "prepare": "python prepare_desktop.py",
+    "start": "electron .",
+    "pack": "electron-builder --win portable",
+    "dist": "npm run prepare && electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "vip.orionstars.coach.desktop",
+    "productName": "Orion Coach",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "coach_v8.js",
+      "coach_parent.js",
+      "COACH_GUIDE.html",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "OrionCoach-${version}-portable.exe"
+    }
+  }
+}
