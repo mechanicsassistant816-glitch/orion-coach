@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0c141c" />
+  <title>Orion Coach — Highlights</title>
+  <style>
+    :root {
+      --bg: #0c141c;
+      --panel: #121c28;
+      --border: #2a3d52;
+      --text: #dce8f4;
+      --muted: #8fa8be;
+      --accent: #5eb8ff;
+      --hot: #8dffa8;
+      --cold: #ff9a9a;
+      --warn: #ffd98d;
+      --font: system-ui, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 15px/1.55 var(--font);
+      color: var(--text);
+      background: var(--bg);
+      padding: 2rem 1.25rem 4rem;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 0.35rem;
+    }
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+      letter-spacing: -0.02em;
+    }
+    .lead { color: var(--muted); margin: 0 0 1.25rem; max-width: 52em; }
+    h2 {
+      font-size: 1.15rem;
+      margin: 2rem 0 0.75rem;
+      color: var(--accent);
+      font-weight: 650;
+    }
+    h3 { font-size: 1rem; margin: 1rem 0 0.45rem; }
+    p { margin: 0.5rem 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.5rem; }
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--muted);
+      background: var(--panel);
+    }
+    .tag.accent { border-color: #3d6a94; color: #9fd4ff; }
+    .tag.ok { border-color: #3d6a52; color: var(--hot); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.65rem;
+      margin: 1.25rem 0;
+    }
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.85rem;
+    }
+    .stat .val { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+    .stat .lbl { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat.warn .val { color: var(--warn); }
+    .stat.info .val { color: var(--accent); }
+    .visuals {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0 1.75rem;
+    }
+    .visual {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--panel);
+    }
+    .visual figcaption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 0.5rem 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+    .visual svg { display: block; width: 100%; height: auto; }
+    .callout {
+      border-left: 3px solid var(--accent);
+      background: var(--panel);
+      padding: 0.85rem 1rem;
+      margin: 1.25rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin: 0.5rem 0 1rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:nth-child(even) td { background: rgba(255, 255, 255, 0.02); }
+    code {
+      font-size: 0.85em;
+      background: #1a2736;
+      padding: 0.1em 0.35em;
+      border-radius: 3px;
+    }
+    .clients {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .client {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      background: var(--panel);
+    }
+    .client .pill {
+      display: inline-block;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.15rem 0.4rem;
+      margin-left: 0.35rem;
+      vertical-align: middle;
+    }
+    .legend { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0.75rem 0; font-size: 0.85rem; color: var(--muted); }
+    .legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .dot { width: 12px; height: 12px; border-radius: 3px; }
+    .dot.hot { background: var(--hot); }
+    .dot.cold { background: var(--cold); }
+    .dot.cyan { background: #5eb8ff; }
+    .foot-nav { margin: 2rem 0 0; font-size: 0.88rem; }
+    .foot-nav a { color: var(--accent); }
+    .footer { margin-top: 2rem; font-size: 0.8rem; color: var(--muted); }
+    @media (max-width: 640px) {
+      h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="kicker">Product highlights</p>
+    <h1>Orion Coach</h1>
+    <p class="lead">
+      Client-side overlay for the Orion Stars fish table. Reads the Cocos scene graph and WebSocket JSON
+      (routes <strong>36</strong>, <strong>37</strong>, <strong>52</strong>), paints an HTML HUD, and steers with rings and bet
+      hints — not by decoding server RNG.
+    </p>
+    <div class="tags">
+      <span class="tag accent">coach_v8.js</span>
+      <span class="tag">Scene + WS</span>
+      <span class="tag ok">3 clients</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat info"><div class="val">36 / 37 / 52</div><div class="lbl">JSON routes</div></div>
+      <div class="stat info"><div class="val">OBSERVE → ADV</div><div class="lbl">Phased coaching</div></div>
+      <div class="stat"><div class="val">localStorage</div><div class="lbl">Persistent stats</div></div>
+      <div class="stat warn"><div class="val">Heuristic</div><div class="lbl">Not RNG decode</div></div>
+    </div>
+
+    <div class="visuals">
+      <figure class="visual">
+        <svg viewBox="0 0 400 220" role="img" aria-label="Fish table with hot and cold rings">
+          <rect width="400" height="220" fill="#0a121a"/>
+          <rect width="400" height="40" fill="#141e2a"/>
+          <text x="14" y="26" fill="#8fa8be" font-size="11" font-family="system-ui,sans-serif">Cocos fish hall (Orion CDN)</text>
+          <ellipse cx="200" cy="145" rx="165" ry="72" fill="#1a2736" stroke="#2a3d52"/>
+          <ellipse cx="95" cy="120" rx="22" ry="10" fill="#5eb8ff" opacity="0.85"/>
+          <ellipse cx="250" cy="115" rx="26" ry="11" fill="#5eb8ff" opacity="0.85"/>
+          <ellipse cx="310" cy="160" rx="20" ry="9" fill="#5eb8ff" opacity="0.85"/>
+          <circle cx="95" cy="120" r="28" fill="none" stroke="#8dffa8" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="250" cy="115" r="32" fill="none" stroke="#8dffa8" stroke-width="2"/>
+          <circle cx="310" cy="160" r="26" fill="none" stroke="#ff9a9a" stroke-width="2" stroke-dasharray="6 4"/>
+        </svg>
+        <figcaption>In-game — green rings hot types, dashed red cold (exposure-based)</figcaption>
+      </figure>
+      <figure class="visual">
+        <svg viewBox="0 0 200 180" role="img" aria-label="HUD mockup">
+          <rect width="200" height="180" rx="8" fill="#101820" stroke="#2a3d52"/>
+          <text x="12" y="20" fill="#8fa8be" font-size="9" letter-spacing="2" font-family="system-ui,sans-serif">ORION COACH</text>
+          <text x="12" y="38" fill="#8dffa8" font-size="12" font-weight="700" font-family="system-ui,sans-serif">ADVISING</text>
+          <text x="12" y="58" fill="#dce8f4" font-size="20" font-weight="700" font-family="system-ui,sans-serif">$12.34</text>
+          <text x="12" y="76" fill="#b8d0e8" font-size="10" font-family="system-ui,sans-serif">shots 42 (tbl 180) kills 3</text>
+          <text x="12" y="92" fill="#b8d0e8" font-size="10" font-family="system-ui,sans-serif">since kill 18/30 @10 · fish 186</text>
+          <rect x="12" y="102" width="176" height="26" rx="4" fill="#1a2736"/>
+          <text x="18" y="119" fill="#dce8f4" font-size="9" font-family="system-ui,sans-serif">REDUCE BET — suggest stake 5</text>
+          <text x="12" y="148" fill="#8fa8be" font-size="9" font-family="system-ui,sans-serif">12 sess · 4 hot / 2 cold</text>
+          <text x="12" y="164" fill="#6a849c" font-size="8" font-family="system-ui,sans-serif">Drag header · collapse − / +</text>
+        </svg>
+        <figcaption>HUD — balance, streak, banners, session memory</figcaption>
+      </figure>
+    </div>
+
+    <div class="legend">
+      <span><span class="dot hot"></span> Hot type ring</span>
+      <span><span class="dot cold"></span> Cold type ring</span>
+      <span><span class="dot cyan"></span> On-screen overlay</span>
+    </div>
+
+    <h2>What you get</h2>
+    <table>
+      <thead><tr><th>Feature</th><th>Area</th><th>Summary</th></tr></thead>
+      <tbody>
+        <tr><td>Live table readout</td><td>HUD</td><td>Balance, shot vs table rate, kills, dry streak @ bet, peer seats — draggable panel.</td></tr>
+        <tr><td>Hot / cold rings</td><td>Targets</td><td>Green = types dying often vs median; red = rare deaths. Max ~18 on screen.</td></tr>
+        <tr><td>Bet coaching</td><td>Banners</td><td>Stake suggest from efficiency + balance; REDUCE BET or LEAVE when cold.</td></tr>
+        <tr><td>Session memory</td><td>Storage</td><td><code>localStorage</code> aggregates + 30s snapshots; <code>__orionAnalyse</code> / <code>__orionBetAnalyse</code> in console.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Honest scope.</strong> Decisions use sprites, bullet layers, payout flashes, and JSON frames already on the client.
+      Hot/cold is deaths per on-screen exposure vs table median — useful timing, not a guaranteed exploit.
+    </div>
+
+    <h2>How you run it</h2>
+    <p class="lead" style="margin-bottom: 0.75rem;">
+      The fish game always streams from Orion. You host coach scripts, the landing page, and downloadables (EXE/APK).
+      Your PC can stay off once GitHub Pages and Releases are set up.
+    </p>
+    <table>
+      <thead><tr><th>Channel</th><th>Stack</th><th>What the user gets</th></tr></thead>
+      <tbody>
+        <tr><td>Windows portable EXE</td><td>Electron</td><td>Same H5 hall as Chrome; <code>coach_v8</code> + parent watchdog auto-inject.</td></tr>
+        <tr><td>Android APK</td><td>WebView</td><td>Signed build with baked-in overlay when package replaces stock Orion.</td></tr>
+        <tr><td>Browser play</td><td>H5 + loader</td><td>Hosted login ticket, then <code>loader.js</code> / coach JS from Pages or static host.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="clients">
+      <div class="client">
+        <h3>Windows <span class="pill">EXE</span></h3>
+        <p><code>OrionCoach-1.0.0-portable.exe</code> — no DevTools paste, same coach as browser play.</p>
+      </div>
+      <div class="client">
+        <h3>Android <span class="pill">APK</span></h3>
+        <p><a href="OrionCoach.apk">OrionCoach.apk</a> — native build (no Frida). Uninstall stock Orion if signatures conflict.</p>
+      </div>
+      <div class="client">
+        <h3>Browser <span class="pill">H5</span></h3>
+        <p>Sign-in page issues the hall ticket; bookmarklet optional for raw orionstars tabs.</p>
+      </div>
+    </div>
+
+    <h2>Typical session flow</h2>
+    <table>
+      <thead><tr><th>Step</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Sign in or open client</td></tr>
+        <tr><td>2</td><td>Hall loads from Orion CDN</td></tr>
+        <tr><td>3</td><td><code>coach_v8</code> injects in game window</td></tr>
+        <tr><td>4</td><td>OBSERVE then ADVISING</td></tr>
+        <tr><td>5</td><td>HUD, rings, and banners</td></tr>
+      </tbody>
+    </table>
+
+    <p class="foot-nav">
+      <a href="./">Launcher</a> ·
+      <a href="COACH_GUIDE.html">HUD guide (full reference)</a> ·
+      <a href="login.html">Sign in &amp; play</a>
+    </p>
+    <p class="footer">
+      Sources: coach_v8.js, COACH_GUIDE.html, HOSTING.md, PROTOCOL_DECODED.md · Orion Coach GitHub Pages
+    </p>
+  </div>
+</body>
+</html>

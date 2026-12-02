@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>Orion Coach — Loading</title>
+  <style>
+    html, body { margin: 0; min-height: 100vh; background: #0c141c; color: #9fb8cc;
+      font: 16px system-ui, sans-serif; display: flex; align-items: center; justify-content: center; }
+  </style>
+</head>
+<body>
+  <p>Loading hall…</p>
+  <script>
+    (function () {
+      var q = location.search || "";
+      if (!q || q.length < 3) {
+        location.replace("login.html");
+        return;
+      }
+      var parts = location.pathname.split("/play")[0];
+      var hall = parts + (parts.endsWith("/") || parts === "" ? "" : "/") + "h/hot_play/orionstars777/index.html";
+      if (!hall.startsWith("/")) hall = "/" + hall;
+      location.replace(hall + q + location.hash);
+    })();
+  </script>
+</body>
+</html>

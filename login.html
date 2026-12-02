@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="theme-color" content="#0c141c"/>
+  <title>Orion Coach — Sign in</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100dvh;
+      font: 16px/1.45 system-ui, -apple-system, sans-serif;
+      color: #eaf6ff; background: radial-gradient(120% 80% at 50% 0%, #1a3348 0%, #0c141c 55%);
+      padding: max(20px, env(safe-area-inset-top)) 20px 24px;
+    }
+    h1 { margin: 0; font-size: 1.35rem; letter-spacing: 0.12em; color: #7fd9ff; text-align: center; }
+    .sub { text-align: center; color: #9fb8cc; font-size: 0.9rem; margin: 8px 0 24px; }
+    form { max-width: 420px; margin: 0 auto; padding: 18px; border-radius: 14px;
+      border: 1px solid #2d4d6a; background: rgba(8, 18, 28, 0.85); }
+    label { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;
+      color: #6ab0d8; margin: 12px 0 6px; }
+  input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #3d6a94;
+      background: #0a1622; color: #fff; font-size: 16px; }
+    button { width: 100%; margin-top: 18px; padding: 14px; border: 0; border-radius: 10px;
+      font-size: 1rem; font-weight: 600; color: #fff;
+      background: linear-gradient(180deg, #2d7a48, #1f5532); }
+    .hint { font-size: 0.8rem; color: #8aa6be; margin-top: 14px; line-height: 1.4; }
+    .err { color: #ff8a8a; margin-top: 10px; font-size: 0.9rem; display: none; }
+    #status { color: #9fd4ff; margin-top: 8px; font-size: 0.9rem; display: none; text-align: center; }
+    .foot { text-align: center; margin-top: 20px; font-size: 0.8rem; }
+    .foot a { color: #8fd4ff; }
+  </style>
+</head>
+<body>
+  <h1>ORION COACH</h1>
+  <p class="sub">Sign in — same account as the Orion Stars app</p>
+  <form id="f" autocomplete="on" onsubmit="return false">
+    <label for="account">Account</label>
+    <input id="account" name="account" type="text" autocomplete="username" required/>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required/>
+    <p id="status"></p>
+    <p id="err" class="err" role="alert"></p>
+    <button type="button" id="go">Play with coach</button>
+    <p class="hint">Uses the same account as the Orion Stars app — no game ID needed; coach opens the
+      orionstars777 fish hall (Mummy 2070) like the desktop EXE.</p>
+  </form>
+  <script>
+/* inlined on login page — no second .js fetch (Tailscale strips /coach on backend). */
+(function () {
+  var DEFAULT_GID = "2070";
+  function apiUrl() {
+    return location.origin + "/coach/api/login";
+  }
+  function showErr(msg) {
+    var err = document.getElementById("err");
+    err.textContent = msg;
+    err.style.display = "block";
+    var st = document.getElementById("status");
+    if (st) { st.textContent = ""; st.style.display = "none"; }
+  }
+  function showStatus(msg) {
+    var st = document.getElementById("status");
+    if (!st) return;
+    st.textContent = msg;
+    st.style.display = "block";
+    var err = document.getElementById("err");
+    if (err) err.style.display = "none";
+  }
+  function startLogin() {
+    var btn = document.getElementById("go");
+    var account = document.getElementById("account").value.trim();
+    var password = document.getElementById("password").value;
+    if (!account || !password) {
+      showErr("Account and password are required.");
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = "Signing in\u2026";
+    showStatus("Contacting coach server\u2026");
+    fetch(apiUrl(), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ account: account, password: password, gid: DEFAULT_GID }),
+    })
+      .then(function (r) {
+        return r.text().then(function (txt) {
+          var j = null;
+          try { j = JSON.parse(txt); } catch (e) {}
+          return { status: r.status, j: j, txt: txt };
+        });
+      })
+      .then(function (res) {
+        btn.disabled = false;
+        btn.textContent = "Play with coach";
+        if (res.j && res.j.ok && res.j.redirect) {
+          showStatus("Opening hall\u2026");
+          location.href = res.j.redirect.charAt(0) === "/"
+            ? (location.origin + res.j.redirect)
+            : res.j.redirect;
+          return;
+        }
+        if (res.j && res.j.error) {
+          showErr(res.j.error);
+          return;
+        }
+        showErr("Login failed (" + res.status + ").");
+      })
+      .catch(function (e) {
+        btn.disabled = false;
+        btn.textContent = "Play with coach";
+        showErr("Cannot reach " + apiUrl() + ". Restart coach on the PC, then hard-refresh this page.");
+      });
+  }
+  function wire() {
+    var form = document.getElementById("f");
+    var btn = document.getElementById("go");
+    if (!form || !btn) {
+      showErr("Login page failed to load. Hard-refresh or use /coach/login.html");
+      return;
+    }
+    btn.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      startLogin();
+    });
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      startLogin();
+    });
+  }
+  wire();
+})();
+
+  </script>
+  <p class="foot"><a href="./">Back</a></p>
+</body>
+</html>
