@@ -1,0 +1,874 @@
+{
+  "generated_at": "2026-12-08T04:01:11Z",
+  "sources": [
+    "_random_123456_hits_by_bossid.jsonl",
+    "_random_pattern_pairs_hits.jsonl",
+    "_random_123456_hits.jsonl"
+  ],
+  "map": {
+    "221": {
+      "n": 26,
+      "ok_rate": 0.0769,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "861": {
+      "n": 10,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "1186": {
+      "n": 5,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "1194": {
+      "n": 13,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "2233": {
+      "n": 8,
+      "ok_rate": 0.5,
+      "median_score": 42.5,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "5498": {
+      "n": 43,
+      "ok_rate": 0.2326,
+      "median_score": 0.0,
+      "tier": "neutral",
+      "probe_scale": 1.0,
+      "leave_conf_delta": 0.0
+    },
+    "5659": {
+      "n": 7,
+      "ok_rate": 0.7143,
+      "median_score": 6.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "9504": {
+      "n": 6,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "10139": {
+      "n": 37,
+      "ok_rate": 0.2703,
+      "median_score": 0.0,
+      "tier": "neutral",
+      "probe_scale": 1.0,
+      "leave_conf_delta": 0.0
+    },
+    "10297": {
+      "n": 13,
+      "ok_rate": 0.3077,
+      "median_score": 0.0,
+      "tier": "neutral",
+      "probe_scale": 1.0,
+      "leave_conf_delta": 0.0
+    },
+    "11089": {
+      "n": 23,
+      "ok_rate": 0.2609,
+      "median_score": 0.0,
+      "tier": "neutral",
+      "probe_scale": 1.0,
+      "leave_conf_delta": 0.0
+    },
+    "14193": {
+      "n": 8,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "14370": {
+      "n": 8,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "38224": {
+      "n": 16,
+      "ok_rate": 0.625,
+      "median_score": 1.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "38492": {
+      "n": 6,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "39995": {
+      "n": 5,
+      "ok_rate": 1.0,
+      "median_score": 1100.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "40366": {
+      "n": 10,
+      "ok_rate": 1.0,
+      "median_score": 8.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "42286": {
+      "n": 49,
+      "ok_rate": 0.2857,
+      "median_score": 0.0,
+      "tier": "neutral",
+      "probe_scale": 1.0,
+      "leave_conf_delta": 0.0
+    },
+    "49474": {
+      "n": 14,
+      "ok_rate": 0.5714,
+      "median_score": 7.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "50056": {
+      "n": 6,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "51212": {
+      "n": 6,
+      "ok_rate": 1.0,
+      "median_score": 100.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "51353": {
+      "n": 6,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "51389": {
+      "n": 8,
+      "ok_rate": 0.5,
+      "median_score": 0.5,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "56351": {
+      "n": 6,
+      "ok_rate": 1.0,
+      "median_score": 500.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "58925": {
+      "n": 6,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "63196": {
+      "n": 6,
+      "ok_rate": 1.0,
+      "median_score": 413.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "63771": {
+      "n": 10,
+      "ok_rate": 0.4,
+      "median_score": 0.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "64722": {
+      "n": 8,
+      "ok_rate": 0.125,
+      "median_score": 0.0,
+      "tier": "neutral",
+      "probe_scale": 1.0,
+      "leave_conf_delta": 0.0
+    },
+    "77708": {
+      "n": 6,
+      "ok_rate": 1.0,
+      "median_score": 500.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "80373": {
+      "n": 30,
+      "ok_rate": 0.1333,
+      "median_score": 0.0,
+      "tier": "neutral",
+      "probe_scale": 1.0,
+      "leave_conf_delta": 0.0
+    },
+    "85497": {
+      "n": 8,
+      "ok_rate": 0.75,
+      "median_score": 3.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "85935": {
+      "n": 6,
+      "ok_rate": 1.0,
+      "median_score": 500.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "86477": {
+      "n": 12,
+      "ok_rate": 1.0,
+      "median_score": 9.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "88234": {
+      "n": 6,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "88742": {
+      "n": 40,
+      "ok_rate": 0.4,
+      "median_score": 0.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "91742": {
+      "n": 6,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "93546": {
+      "n": 10,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "93548": {
+      "n": 12,
+      "ok_rate": 0.6667,
+      "median_score": 20.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "94342": {
+      "n": 10,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "96618": {
+      "n": 6,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "99934": {
+      "n": 10,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "104159": {
+      "n": 6,
+      "ok_rate": 1.0,
+      "median_score": 1.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "106082": {
+      "n": 8,
+      "ok_rate": 1.0,
+      "median_score": 2.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "106224": {
+      "n": 8,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "107181": {
+      "n": 8,
+      "ok_rate": 0.25,
+      "median_score": 0.0,
+      "tier": "neutral",
+      "probe_scale": 1.0,
+      "leave_conf_delta": 0.0
+    },
+    "107965": {
+      "n": 10,
+      "ok_rate": 1.0,
+      "median_score": 36.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "108950": {
+      "n": 6,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "109530": {
+      "n": 8,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "110946": {
+      "n": 8,
+      "ok_rate": 1.0,
+      "median_score": 31.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "110947": {
+      "n": 14,
+      "ok_rate": 0.7143,
+      "median_score": 5.5,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "110960": {
+      "n": 12,
+      "ok_rate": 1.0,
+      "median_score": 6.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "111669": {
+      "n": 31,
+      "ok_rate": 0.2581,
+      "median_score": 0.0,
+      "tier": "neutral",
+      "probe_scale": 1.0,
+      "leave_conf_delta": 0.0
+    },
+    "113563": {
+      "n": 7,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "113564": {
+      "n": 10,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "114825": {
+      "n": 6,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "116639": {
+      "n": 6,
+      "ok_rate": 1.0,
+      "median_score": 9.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "117104": {
+      "n": 6,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "117698": {
+      "n": 51,
+      "ok_rate": 0.2745,
+      "median_score": 0.0,
+      "tier": "neutral",
+      "probe_scale": 1.0,
+      "leave_conf_delta": 0.0
+    },
+    "119415": {
+      "n": 5,
+      "ok_rate": 0.6,
+      "median_score": 3.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "120227": {
+      "n": 8,
+      "ok_rate": 1.0,
+      "median_score": 24.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "122511": {
+      "n": 8,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "123289": {
+      "n": 17,
+      "ok_rate": 0.4706,
+      "median_score": 0.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "124042": {
+      "n": 6,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "124556": {
+      "n": 8,
+      "ok_rate": 0.5,
+      "median_score": 0.5,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "125561": {
+      "n": 16,
+      "ok_rate": 0.75,
+      "median_score": 7.5,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "126987": {
+      "n": 6,
+      "ok_rate": 0.6667,
+      "median_score": 3.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "127442": {
+      "n": 5,
+      "ok_rate": 1.0,
+      "median_score": 5.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "127544": {
+      "n": 7,
+      "ok_rate": 0.5714,
+      "median_score": 5.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "127557": {
+      "n": 20,
+      "ok_rate": 0.3,
+      "median_score": 0.0,
+      "tier": "neutral",
+      "probe_scale": 1.0,
+      "leave_conf_delta": 0.0
+    },
+    "127629": {
+      "n": 6,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "130358": {
+      "n": 20,
+      "ok_rate": 0.2,
+      "median_score": 0.0,
+      "tier": "neutral",
+      "probe_scale": 1.0,
+      "leave_conf_delta": 0.0
+    },
+    "131474": {
+      "n": 8,
+      "ok_rate": 0.625,
+      "median_score": 10.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "134283": {
+      "n": 6,
+      "ok_rate": 1.0,
+      "median_score": 8.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "135858": {
+      "n": 54,
+      "ok_rate": 0.2222,
+      "median_score": 0.0,
+      "tier": "neutral",
+      "probe_scale": 1.0,
+      "leave_conf_delta": 0.0
+    },
+    "137259": {
+      "n": 6,
+      "ok_rate": 0.3333,
+      "median_score": 0.0,
+      "tier": "neutral",
+      "probe_scale": 1.0,
+      "leave_conf_delta": 0.0
+    },
+    "137433": {
+      "n": 6,
+      "ok_rate": 0.6667,
+      "median_score": 9.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "137547": {
+      "n": 41,
+      "ok_rate": 0.2195,
+      "median_score": 0.0,
+      "tier": "neutral",
+      "probe_scale": 1.0,
+      "leave_conf_delta": 0.0
+    },
+    "137787": {
+      "n": 19,
+      "ok_rate": 0.6316,
+      "median_score": 2.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "137893": {
+      "n": 9,
+      "ok_rate": 0.2222,
+      "median_score": 0.0,
+      "tier": "neutral",
+      "probe_scale": 1.0,
+      "leave_conf_delta": 0.0
+    },
+    "138051": {
+      "n": 8,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "138170": {
+      "n": 6,
+      "ok_rate": 0.3333,
+      "median_score": 0.0,
+      "tier": "neutral",
+      "probe_scale": 1.0,
+      "leave_conf_delta": 0.0
+    },
+    "138509": {
+      "n": 18,
+      "ok_rate": 0.4444,
+      "median_score": 0.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "139536": {
+      "n": 6,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "140664": {
+      "n": 12,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "141335": {
+      "n": 23,
+      "ok_rate": 0.4348,
+      "median_score": 0.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "141478": {
+      "n": 9,
+      "ok_rate": 0.8889,
+      "median_score": 7.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "142716": {
+      "n": 8,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "143390": {
+      "n": 6,
+      "ok_rate": 0.3333,
+      "median_score": 0.0,
+      "tier": "neutral",
+      "probe_scale": 1.0,
+      "leave_conf_delta": 0.0
+    },
+    "143918": {
+      "n": 6,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "144149": {
+      "n": 12,
+      "ok_rate": 0.5,
+      "median_score": 3500.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "144497": {
+      "n": 8,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "144507": {
+      "n": 6,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "145277": {
+      "n": 11,
+      "ok_rate": 0.4545,
+      "median_score": 0.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "145468": {
+      "n": 5,
+      "ok_rate": 1.0,
+      "median_score": 6.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "146779": {
+      "n": 6,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "147310": {
+      "n": 6,
+      "ok_rate": 1.0,
+      "median_score": 1.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "147421": {
+      "n": 6,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "147556": {
+      "n": 6,
+      "ok_rate": 1.0,
+      "median_score": 38.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "147610": {
+      "n": 10,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "148431": {
+      "n": 17,
+      "ok_rate": 0.1176,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "148447": {
+      "n": 8,
+      "ok_rate": 0.75,
+      "median_score": 86.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "149377": {
+      "n": 6,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "149635": {
+      "n": 38,
+      "ok_rate": 0.3421,
+      "median_score": 0.0,
+      "tier": "neutral",
+      "probe_scale": 1.0,
+      "leave_conf_delta": 0.0
+    },
+    "149734": {
+      "n": 14,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "150363": {
+      "n": 5,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "151003": {
+      "n": 40,
+      "ok_rate": 0.0,
+      "median_score": 0.0,
+      "tier": "weak",
+      "probe_scale": 0.72,
+      "leave_conf_delta": -0.08
+    },
+    "151664": {
+      "n": 6,
+      "ok_rate": 1.0,
+      "median_score": 4.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    },
+    "154147": {
+      "n": 10,
+      "ok_rate": 1.0,
+      "median_score": 12.0,
+      "tier": "strong",
+      "probe_scale": 1.15,
+      "leave_conf_delta": 0.06
+    }
+  }
+}

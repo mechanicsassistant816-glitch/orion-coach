@@ -127,6 +127,9 @@
       (Electron <code>OrionCoach</code>, H5 iframe, Android WebView). <strong>coach_parent.js</strong>
       re-injects after navigation. Stats persist in <code>localStorage</code>.
       This doc matches the current coach (protocol routes 36/37/52, bet-scaled cold streak).
+      <strong>Source of truth:</strong> edit only the repo-root <code>coach_v8.js</code>; copies under
+      <code>site/dist/</code>, <code>orion_native_decode/assets/</code>, and desktop are rebuilt by
+      <code>sync_coach_all.ps1</code> / <code>build_coach_native_apk.py</code>.
     </p>
     <div class="tags">
       <span class="tag">Scene graph</span>
@@ -168,9 +171,25 @@
         <tr><td><strong>BET</strong> (bottom)</td><td>Suggestion</td><td><code>suggestBetAdvanced()</code>: balance cap, per-bet kill rate, peer bets (route 52).</td></tr>
         <tr><td><strong>Top banner</strong></td><td>Action</td><td>LEAVE (table dry) or REDUCE BET (you cold, table still paying) + suggested stake.</td></tr>
         <tr><td><strong>Rings</strong></td><td>Targets</td><td>Green = hot type, red = cold (relative to median exposure stats).</td></tr>
+        <tr><td><strong>⚙ Coach</strong></td><td>Switch</td><td>HUD on/off. Off leaves a small <em>Coach off</em> pill (tap to restore) and keeps the bot available.</td></tr>
+        <tr><td><strong>⚙ Bot (autoplay)</strong></td><td>Switch</td><td>Bot on/off, independent of the HUD. <code>bot</code> in the header is the same switch.</td></tr>
+        <tr><td><strong>BOT on/off pill</strong></td><td>Switch</td><td>Appears under the <em>Coach off</em> pill so the bot can be toggled with the HUD hidden.</td></tr>
       </tbody>
     </table>
     <div class="clear"></div>
+
+    <h2 id="switches">Coach and Bot switches</h2>
+    <p>The gear (⚙) opens two independent switches. They are stored in
+      <code>orion_coach_settings_v1</code> as <code>masterOn</code> and <code>pilotOn</code> and survive reloads.</p>
+    <table>
+      <thead><tr><th>Switch</th><th>On</th><th>Off</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Coach</strong></td><td>HUD, rings, advice, top banner, BOT chip all drawn.</td><td>HUD/rAF parked; a <em>Coach off</em> pill stays on screen. The bot keeps running if it is on.</td></tr>
+        <tr><td><strong>Bot (autoplay)</strong></td><td>Pilot policy fires and bets; works with the coach HUD on or off.</td><td>Pilot stops and its shot lock is cleared. The coach still advises.</td></tr>
+        <tr><td><strong>Aim rings</strong></td><td>Heat rings drawn over fish.</td><td>Rings hidden, HUD untouched.</td></tr>
+        <tr><td><strong>Policy debug</strong></td><td>Policy reason line shown under the HUD.</td><td>Line hidden.</td></tr>
+      </tbody>
+    </table>
 
     <h2>Control flow</h2>
     <div class="flow">

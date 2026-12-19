@@ -2,56 +2,67 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Orion Coach — play &amp; downloads</title>
+  <meta name="orion-coach-hub" content="https://abliterated.tail426e74.ts.net/coach"/>
+  <meta name="orion-coach-token" content="pE0w-TQ7GRucYCRDl7wnvStfr5EizI2s8W1P0UubfII"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#0c141c"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <title>Orion Coach — Play</title>
   <style>
-    body { font: 16px/1.5 system-ui, sans-serif; margin: 0; background: #0c141c; color: #dce8f4; }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
-    h1 { font-size: 1.6rem; }
-    a { color: #5eb8ff; }
-    .card { background: #121c28; border: 1px solid #2a3d52; border-radius: 10px; padding: 1rem 1.15rem; margin: 1rem 0; }
-    code, pre { background: #1a2736; padding: 0.15em 0.4em; border-radius: 4px; font-size: 0.9em; }
-    pre { padding: 0.75rem; overflow-x: auto; }
-    .btn { display: inline-block; margin: 0.35rem 0.5rem 0.35rem 0; padding: 0.5rem 1rem;
-      background: #1e3a52; border: 1px solid #3d6a94; border-radius: 8px; color: #eaf6ff; text-decoration: none; }
-    .btn.primary { background: #245a38; border-color: #4a9a62; }
-    ol { color: #9fb8cc; }
+    * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100dvh;
+    font: 16px/1.45 system-ui, -apple-system, sans-serif;
+    color: #eaf6ff; background: radial-gradient(120% 80% at 50% 0%, #1a3348 0%, #0c141c 55%);
+    padding: max(20px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  }
+  h1 { margin: 0; font-size: 1.35rem; letter-spacing: 0.12em; color: #7fd9ff; text-align: center; }
+  .sub { text-align: center; color: #9fb8cc; font-size: 0.9rem; margin: 8px 0 28px; }
+  .card {
+    max-width: 420px; margin: 0 auto 14px; padding: 16px 18px; border-radius: 14px;
+    border: 1px solid #2d4d6a; background: rgba(8, 18, 28, 0.85);
+  }
+  .card h2 { margin: 0 0 6px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.14em; color: #6ab0d8; }
+  .btn {
+    display: block; width: 100%; text-align: center; padding: 14px 16px; margin-top: 10px;
+    border-radius: 10px; border: 1px solid #3d6a94; background: #1e3a52; color: #fff;
+    text-decoration: none; font-size: 1rem; font-weight: 600;
+  }
+  .btn.primary { background: linear-gradient(180deg, #2d7a48, #1f5532); border-color: #4a9a62; }
+  .btn.secondary { background: #243650; }
+  .hint { font-size: 0.8rem; color: #8aa6be; margin: 8px 0 0; line-height: 1.4; }
+  .foot { max-width: 420px; margin: 22px auto 0; text-align: center; font-size: 0.8rem; }
+  .foot a { color: #8fd4ff; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>Orion Coach</h1>
-    <p>Fish-table coach (HUD, rings, bet assist). This page stays online on GitHub Pages while your PC is off.</p>
+  <h1>ORION COACH</h1>
+  <p class="sub">Coach HUD in your browser (phone or PC)</p>
 
-    <div class="card">
-      <h2 style="margin-top:0">Desktop (coach built in)</h2>
-      <p>Portable Windows app — no paste, no bookmarklet.</p>
-      <a class="btn primary" href="https://github.com/mechanicsassistant816-glitch/orion-coach/releases/latest/download/OrionCoach-1.0.0-portable.exe">Download OrionCoach portable</a>
-      <a class="btn" href="https://github.com/mechanicsassistant816-glitch/orion-coach/releases/latest">All releases</a>
-    </div>
-
-    <div class="card">
-      <h2 style="margin-top:0">Android (coach in WebView)</h2>
-      <p>Install signed APK from Releases (upload <code>orion-coach-webview-signed.apk</code> once).</p>
-      <a class="btn primary" href="https://github.com/mechanicsassistant816-glitch/orion-coach/releases/latest/download/orion-coach-webview-signed.apk">Download Android APK</a>
-    </div>
-
-    <div class="card">
-      <h2 style="margin-top:0">Chrome / hall in browser</h2>
-      <ol>
-        <li>Open the <a href="https://play.orionstars.vip/hot_play/orionstars777/" target="_blank" rel="noopener">Orion Stars hall</a> and sign in to a table.</li>
-        <li>Drag this link to your bookmarks bar: <a href="javascript:(function(){var s=document.createElement('script');s.src='https://mechanicsassistant816-glitch.github.io/orion-coach/loader.js';document.head.appendChild(s);})();">Orion Coach</a></li>
-        <li>On the hall tab, click the bookmark once (re-click after changing tables if needed).</li>
-      </ol>
-      <p>Loader URL: <code>https://mechanicsassistant816-glitch.github.io/orion-coach/loader.js</code></p>
-    </div>
-
-    <div class="card">
-      <h2 style="margin-top:0">HUD guide</h2>
-      <a class="btn" href="COACH_GUIDE.html">Open COACH_GUIDE.html</a>
-    </div>
-
-    <p style="font-size:0.85rem;color:#8fa8be">Update <code>build_site.py</code> SITE_BASE and your GitHub username, run <code>python build_site.py</code>, push <code>site/dist</code> via Pages workflow.</p>
+  <div class="card" id="play-card">
+    <h2>Play</h2>
+    <a class="btn primary" href="login.html">Sign in &amp; play (coach in browser)</a>
+    <p class="hint">Orion&apos;s browser hall needs your account ticket — sign in here, then the coach loads in the game.</p>
   </div>
+
+  <div class="card" id="android-card">
+    <h2>Android</h2>
+    <a class="btn primary" href="OrionCoach.apk">Download coach APK (~51 MB)</a>
+    <p class="hint">Native build (no Frida gadget). Same HUD as browser coach. Uninstall stock Orion Stars first if install says signatures conflict (<code>com.jfgame.OrionStars</code>).</p>
+  </div>
+
+  <div class="card" id="pc-card">
+    <h2>PC shortcuts</h2>
+    <a class="btn secondary" href="OrionCoach-1.0.0-portable.exe">Windows portable EXE (~71 MB)</a>
+    <p class="hint">Same coach as the browser play page, without using a browser.</p>
+    <a class="btn secondary" href="web.html">Desktop Chrome (extension helper)</a>
+    <p class="hint">Only if you play on the raw orionstars site instead of Play now.</p>
+  </div>
+
+  <p class="foot">
+    <a href="HIGHLIGHTS.html">Highlights</a> ·
+    <a href="COACH_GUIDE.html">HUD guide</a> ·
+    <a href="install.html">Browser helper</a>
+  </p>
 </body>
 </html>

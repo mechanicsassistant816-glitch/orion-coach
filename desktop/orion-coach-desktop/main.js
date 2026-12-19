@@ -9,9 +9,19 @@ const HALL_URL =
 const coachSrc = fs.readFileSync(path.join(__dirname, "coach_v8.js"), "utf8");
 const parentSrc = fs.readFileSync(path.join(__dirname, "coach_parent.js"), "utf8");
 
+/* Session ledger (coach hub) on the abliterated node. */
+const HUB_DEFAULT =
+  process.env.ORION_COACH_HUB || "https://abliterated.tail426e74.ts.net/coach";
+const HUB_TOKEN =
+  process.env.ORION_COACH_TOKEN || "pE0w-TQ7GRucYCRDl7wnvStfr5EizI2s8W1P0UubfII";
+
 function bootPayload() {
   return (
-    "window.__ORION_COACH_SRC=" +
+    "window.__ORION_COACH_HUB=" +
+    JSON.stringify(HUB_DEFAULT) +
+    ";\nwindow.__ORION_COACH_TOKEN=" +
+    JSON.stringify(HUB_TOKEN) +
+    ";\nwindow.__ORION_COACH_SRC=" +
     JSON.stringify(coachSrc) +
     ";\n" +
     parentSrc
