@@ -12700,11 +12700,19 @@
       try { gb = givebackCall(); } catch (e5) {}
       try { flat = flatTableCall(); } catch (e6) {}
       try { tc = tierChoiceForRoll(walletCentsSnap()); } catch (e7) {}
+      /* Take-profit must be evaluated here and ranked first, because that is the
+         live order in the leave chain (takeProfitCall() outranks giveback). The
+         replay originally jumped straight to giveback, so a visit the live coach
+         would have exited at +100% was scored as a giveback/flat leave instead -
+         the harness was predicting a policy that never shipped. */
+      var tp = null;
+      try { tp = takeProfitCall(); } catch (e9) {}
       var pace = 1;
       try { pace = paceBrake(); } catch (e8) {}
-      var stepVerdict = (gb ? 'leave:giveback' : (lrc ? 'leave:loss_rate'
+      var stepVerdict = (tp ? 'leave:take_profit'
+              : (gb ? 'leave:giveback' : (lrc ? 'leave:loss_rate'
               : (early && early.ready && early.confident && early.kind === 'weak' ? 'leave:early_weak'
-              : (flat ? 'leave:flat_table' : 'hold'))));
+              : (flat ? 'leave:flat_table' : 'hold')))));
       /* the override must show up here too, or a replay would not predict what
          the live frame actually executes */
       var extBet = null, extFire = null, extExternal = false;
@@ -12742,6 +12750,7 @@
         flatCall: flat ? { atTier: flat.atTier, need: flat.need } : null,
         early: early ? { rtp: early.rtp, kind: early.kind, conf: early.confident,
                          ready: !!early.ready } : null,
+        takeProfit: tp ? { pct: tp.pct, gain: tp.gain } : null,
         tierChoice: tc && tc.pick ? { bet: tc.pick.bet, kr: tc.pick.kr,
                                       exp: tc.pick.expKills } : null,
         external: extExternal || undefined,
