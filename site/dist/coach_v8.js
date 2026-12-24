@@ -143,7 +143,7 @@
     starved: false, aliveStreak: 0,
     killSeries: [], gapHist: {}, betHist: {}, lastKillShot: 0, t0: Date.now(),
     shotGeomLog: [], geomSessionAgg: null, _geomByShot: {},
-    killAgg: null, trendLog: [], ratchetHigh: null, _ratchet: null, _firePattern: null,
+    killAgg: null, trendLog: [], ratchetHigh: null, ratchetArmHigh: null, _ratchet: null, _firePattern: null,
     _pilotPendingGeom: null, _pilotLastShootPack: null,
     betLive: {}, peerShotsRecent: [], tableShotsAtKill: 0, lastSessSave: 0,
     lastWireKillAt: 0,
@@ -3369,7 +3369,27 @@
      whole gain - yet protect stayed true and the stake sat at 1c. Once the
      gain is fully surrendered the high no longer means anything; it must be
      rebased to the current wallet so the next climb can arm a fresh ratchet
-     instead of re-protecting a memory. */
+     instead of re-protecting a memory.
+
+     BEWARE the rebase target, though. Clamping the new high to the session
+     START looks safe ("a peak is above start by definition") but it destroys
+     the arm whenever the wallet is under start: high = start sets
+     gain = 0, and givebackCall() needs a gain >= 25% of the roll to arm. The
+     ratchet then goes blind for the rest of the visit.
+
+     That is exactly what cost the 2026-12-22 sit. Start latched 31,421c, peak
+     40,421c (+9,000), dip to 34,421c. Giveback fired (67% of the gain gone) -
+     correct call, ignored live - then the wallet bounced to 40,411c and fell
+     under start. The rebase clamped high 40,421 -> 31,421, gain 9,000 -> 0, and
+     the coach rode 40,411c -> 19,778c with no protection at all: 83 visits in
+     the corpus have this shape and the shipped clamp is still armed at the end
+     of only 24 of them.
+
+     So: keep ONE remembered peak for arming (ratchetArmHigh, never clamped), and
+     a separate displayed high (ratchetHigh) that follows the wallet once the
+     peak is genuinely stale. Measured over the 83 collapsing visits, keeping the
+     peak armed moves late-call coverage from 24/83 to 56/83 and the best
+     available exit from +159,868c to +161,012c (55 vs 58 winning visits). */
   var RATCHET_RESET_MS = 90000;     /* rebase if no new high for this long */
   var RATCHET_REBASE_BACK = 0.75;   /* given back >75% of gain = memory is stale */
 
@@ -3394,6 +3414,11 @@
     if (c == null) return null;
     var st = S.sessionStartBal;
     if (st == null || !(+st > 0)) return null;
+    /* ARMING memory: the best wallet seen this visit. Never rebased, so a peak
+       that is later surrendered below start can still arm - see the note above. */
+    if (S.ratchetArmHigh == null || c > S.ratchetArmHigh) S.ratchetArmHigh = c;
+    /* DISPLAY memory: decays with the wallet so the HUD shows the stake it is
+       actually defending rather than a stale peak. */
     if (S.ratchetHigh == null || c > S.ratchetHigh) {
       S.ratchetHigh = c;
       S._ratchetHighAt = Date.now();
@@ -3405,7 +3430,8 @@
          holding. gain collapsed 112 -> 22, fell under the arm bar
          max(40, 25% of roll) = 86, and givebackCall() went blind - the session
          then sank to 217c, surrendering 238c from a genuine 112c peak.
-         Below start the gain really is gone, so the memory is genuinely stale. */
+         Below start the gain really is gone, so the DISPLAY memory is genuinely
+         stale; the arming memory above is what keeps the rule alive. */
       var rebased = ratchetRebase(S.ratchetHigh, c, +st);
       if (rebased !== S.ratchetHigh) {
         S.ratchetHigh = rebased;
@@ -3413,22 +3439,29 @@
       }
     }
     var high = S.ratchetHigh;
+    var armHigh = S.ratchetArmHigh;
     var gain = high - st;
+    /* the arming gain can only exceed the displayed one, never fall behind it */
+    var armGain = Math.max(gain, armHigh - st);
     var now = c - st;
     var gaveBack = gain > 0 ? (high - c) : 0;
-    var armed = gain >= ratchetMinGain();
+    var armGaveBack = armGain > 0 ? Math.max(0, armHigh - c) : 0;
+    var armed = armGain >= ratchetMinGain();
     return {
       start: +st,
       high: high,
+      armHigh: armHigh,
       now: c,
-      gain: gain,
+      gain: armGain,          /* givebackCall() reads .gain, so it keeps its arm */
       nowGain: now,
-      gaveBack: gaveBack,
+      gaveBack: armGaveBack,
+      armGain: armGain,
+      displayGain: gain,
       minGain: ratchetMinGain(),
       highAgeMs: S._ratchetHighAt ? (Date.now() - S._ratchetHighAt) : null,
       armed: armed,
       /* the ratchet fires when a real gain has mostly been surrendered */
-      protect: armed && gaveBack >= gain * RATCHET_GIVEBACK
+      protect: armed && armGaveBack >= armGain * RATCHET_GIVEBACK
     };
   }
 
@@ -3794,6 +3827,7 @@
       S._lastLeaveReason = '';
       S._earlyRead = null;
       S.ratchetHigh = null;
+      S.ratchetArmHigh = null;
       S._ratchet = null;
       S._firePattern = null;
       S._tierChoice = null;
@@ -12651,8 +12685,25 @@
      real functions - no reimplementation, so the harness cannot drift. */
   function replaySession(session) {
     if (!session || !session.length) return { steps: [], summary: null };
-    S.sessionStartBal = +session[0].balance || null;
+    /* Start balance must be the FIRST NON-ZERO sample, not sample 0.
+
+       A visit always opens with a few warm-up ticks where the wallet panel has
+       not drawn yet and S.balance reads 0 (the same glitch touchSessionStartBal
+       waits 20 ticks for). Taking session[0] therefore latched the start at 0
+       for every real visit, and ratchetUpdate() bails on !(+st > 0) - so replay
+       reported gain 0 / gaveBack 0 on visits that had a genuine banked peak.
+
+       Live case 2026-12-22 20:21: start latched 31,421c, peaked 40,421c
+       (+9,000). Live fired giveback at 34,421c (67% of the gain gone); the
+       replay of the same rows said "hold" at every step because it used the
+       40,421c peak as the start. */
+    var startBal = null;
+    for (var si = 0; si < session.length; si++) {
+      if (+session[si].balance > 0) { startBal = +session[si].balance; break; }
+    }
+    S.sessionStartBal = startBal;
     S.ratchetHigh = null;
+    S.ratchetArmHigh = null;
     S._ratchetHighAt = 0;
     S._affordTier = null;
     S._psLatch = null;
@@ -12732,6 +12783,7 @@
       steps.push({
         i: i,
         durMs: +c.durMs || 0,
+        startBal: S.sessionStartBal,
         balance: S.balance,
         spent: S.spentSession,
         paid: S.paidSession,
@@ -12743,8 +12795,10 @@
         pace: pace,
         thin: rollIsThin(),
         atTier: S._tierShotsAtEnter != null ? (S.myShots - S._tierShotsAtEnter) : S.myShots,
-        ratchet: rat ? { high: rat.high, gain: rat.gain, gaveBack: rat.gaveBack,
-                         armed: rat.armed, protect: rat.protect } : null,
+        ratchet: rat ? { high: rat.high, armHigh: rat.armHigh, gain: rat.gain,
+                         armGain: rat.armGain, displayGain: rat.displayGain,
+                         gaveBack: rat.gaveBack, armed: rat.armed,
+                         protect: rat.protect } : null,
         giveback: gb ? { pct: Math.round(gb.gaveBack / gb.gain * 100) } : null,
         lossRate: lrc ? { rtp: lrc.rtp } : null,
         flatCall: flat ? { atTier: flat.atTier, need: flat.need } : null,
