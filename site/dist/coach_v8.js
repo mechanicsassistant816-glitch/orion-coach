@@ -3113,6 +3113,7 @@
      the opening genuinely tells you the shape. 0.80 is the bar that carries
      that signal; 0.40 was so low it only caught near-dead tables. */
   var EARLY_WEAK_RTP = 0.80;        /* <= this: the visit is not paying */
+  var EARLY_ROLL_WEAK = 0.35;       /* down this fraction of the roll = weak too */
   var EARLY_STRONG_RTP = 1.10;      /* >= this: 84% of sessions finished up */
   var EARLY_TARGET_SPENT = 600;     /* expected session spend proxy */
 
@@ -3139,7 +3140,23 @@
     /* A weak open must also have actually LOST money. 0.80 RTP with paid==spent
        is a break-even table, not a bad one, and leaving it costs a session. */
     var netWeak = (sessionWalletNet() == null) || (sessionWalletNet() < 0);
-    if (confident && rtp <= EARLY_WEAK_RTP && netWeak) kind = 'weak';
+    /* A deep loss of the ROLL is weak even when RTP still reads healthy, because
+       the roll is what is actually being spent down. Live 2026-12-23
+       (ZhanLangChuanS_2062): $5.37 -> $1.82 (-66%) with RTP pinned at 0.93-0.95
+       on every sample. earlyRead therefore said 'neutral' for the whole visit,
+       loss_rate needed RTP <= 0.62, and the peak (+5.6%) never armed giveback or
+       take-profit - so the coach called no leave at all and the visit rode to
+       -66%. Scoring the same corpus with this bar: first-call value +208,954c ->
+       +229,572c, better/worse 150/45 -> 165/50, and 25 more visits get a call.
+       The bar is flat between 25% and 40%, so 35% is the safe middle. */
+    var rollDeep = false;
+    try {
+      var st0 = S.sessionStartBal;
+      var wnet0 = sessionWalletNet();
+      if (st0 != null && +st0 > 0 && wnet0 != null) rollDeep = (wnet0 / +st0) <= -EARLY_ROLL_WEAK;
+    } catch (eRD) {}
+    if (confident && rollDeep && netWeak) kind = 'weak';
+    else if (confident && rtp <= EARLY_WEAK_RTP && netWeak) kind = 'weak';
     else if (confident && rtp >= EARLY_STRONG_RTP) kind = 'strong';
     return {
       ready: true, spent: spent, paid: paid, rtp: rtp,
@@ -3595,12 +3612,16 @@
     if (rollIsThin()) need = Math.round(need * 0.6);
     if (atTier < need) return null;
 
-    /* The pace brake must already have been applied, so leaving is the second
-       correction rather than the first. The old `paceBrake() < 1.15` gate meant
-       a session had to fall below 85% of start before the flat rule could fire
-       at all - but the whole point is to act SOONER than that. Wait only for
-       one pace step's worth of evidence instead. */
-    if (paceBrake() < 1.01 && !rollIsThin()) return null;
+    /* The pace brake used to be required, so leaving was the second correction
+       rather than the first: `if (paceBrake() < 1.01 && !rollIsThin()) return null`.
+       That silenced the rule on a SLOW bleed, because paceBrake() only climbs
+       when the recent fire is expensive - a steady grind at one stake never
+       trips it. Live 2026-12-23 (ZhanLangChuanS_2062): bet 5 held for 1,369
+       shots, $5.37 -> $1.82 (-66%), and the flat rule never spoke: the stake
+       never changed so `need` was satisfied, the bleed was far past the 8% bar,
+       but paceBrake() stayed at 1.00 for the whole visit.
+       Removing it adds exactly one call to the corpus (208 vs 207) and no false
+       positives; the shot/bleed requirements above are already the real gate. */
 
     return {
       mode: 'leave',
