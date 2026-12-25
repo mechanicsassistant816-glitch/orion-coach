@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
+  <title>Orion Stars Coach</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+    #hall {
+      position: fixed; border: 0; inset: 0; width: 100%; height: 100%;
+    }
+    #overlay {
+      position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
+      background: rgba(8, 14, 22, 0.94); color: #eaf6ff; font: 14px/1.5 system-ui, sans-serif;
+      text-align: center; padding: 24px;
+    }
+    #overlay.hidden { display: none; }
+    #overlay h1 { margin: 0 0 8px; font-size: 17px; letter-spacing: 0.06em; color: #7fd9ff; }
+    #overlay p { margin: 0.5em 0; max-width: 420px; color: #b8d0e8; font-size: 13px; }
+    #overlay a { color: #8fd4ff; }
+    .row { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .btn {
+      display: inline-block; padding: 8px 14px; border-radius: 8px; border: 1px solid #3d6a94;
+      background: #1e3a52; color: #fff; text-decoration: none; font-size: 13px;
+    }
+    .btn.primary { background: #245a38; border-color: #4a9a62; }
+  </style>
+</head>
+<body>
+  <iframe id="hall" title="Orion Stars" src="https://play.orionstars.vip/hot_play/orionstars777/" allow="fullscreen; clipboard-read; clipboard-write"></iframe>
+  <div id="overlay">
+    <div>
+      <h1>ORION COACH</h1>
+      <p id="status">Opening hall…</p>
+      <p id="help">First visit: install the browser helper once (same auto-inject as the Windows app), then reload this page.</p>
+      <div class="row">
+        <a class="btn primary" href="orion-coach-extension.zip">Install browser helper</a>
+        <a class="btn" href="OrionCoach-1.0.0-portable.exe">Windows app (EXE)</a>
+        <a class="btn" href="OrionCoach.apk">Android app (APK)</a>
+        <a class="btn" href="./">Launcher</a>
+        <a class="btn" href="HIGHLIGHTS.html">Highlights</a>
+        <a class="btn" href="COACH_GUIDE.html">HUD guide</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var o = document.getElementById("overlay");
+      var st = document.getElementById("status");
+      window.addEventListener("message", function (ev) {
+        if (ev.data && ev.data.type === "orion-coach-ready") {
+          o.classList.add("hidden");
+        }
+      });
+      setTimeout(function () {
+        st.textContent = "If the HUD does not show, install the browser helper and reload.";
+      }, 4000);
+      setTimeout(function () { o.classList.add("hidden"); }, 12000);
+    })();
+  </script>
+</body>
+</html>

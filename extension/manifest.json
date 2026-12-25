@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Orion Coach (hosted)",
+  "description": "Injects Orion fish-table coach on the Orion Stars hall (same behavior as Orion Coach desktop).",
+  "version": "1.0.0",
+  "icons": {},
+  "content_scripts": [
+    {
+      "matches": ["https://play.orionstars.vip/*"],
+      "js": ["inject.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "host_permissions": [
+    "https://play.orionstars.vip/*",
+    "https://mechanicsassistant816-glitch.github.io/*",
+    "https://*.ts.net/*"
+  ]
+}
